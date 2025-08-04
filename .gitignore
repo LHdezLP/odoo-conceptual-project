@@ -1,0 +1,33 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+
+# Logs y temporales
+*.log
+*.swp
+
+# VSCode y otros IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Docker
+.env
+.env.*
+*.pid
+db_data/
+
+# Odoo
+*.egg-info/
+*.pot
+*.mo
+*.~*
+*.bak
+*.old
+*.zip
+*.tar.gz
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

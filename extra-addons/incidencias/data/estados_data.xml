@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Estados para tareas y subtareas -->
+    <record id="estado_en_proceso" model="incidencias.estados">
+        <field name="name">En Proceso</field>
+        <field name="codigo">en_proceso</field>
+    </record>
+    <record id="estado_bloqueada" model="incidencias.estados">
+        <field name="name">Bloqueada</field>
+        <field name="codigo">bloqueada</field>
+    </record>
+    <record id="estado_en_pausa" model="incidencias.estados">
+        <field name="name">En pausa</field>
+        <field name="codigo">en_pausa</field>
+    </record>
+    <record id="estado_finalizada" model="incidencias.estados">
+        <field name="name">Finalizada</field>
+        <field name="codigo">finalizada</field>
+    </record>
+</odoo>

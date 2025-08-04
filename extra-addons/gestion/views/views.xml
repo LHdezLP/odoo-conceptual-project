@@ -1,0 +1,175 @@
+<odoo>
+  <data>
+
+    <!-- VISTAS DE empresaS -->
+    <record model="ir.ui.view" id="gestion.empresas_tree">
+      <field name="name">gestion.empresas.tree</field>
+      <field name="model">gestion.empresas</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="sector"/>
+          <field name="fundation"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="gestion.empresas_form">
+      <field name="name">gestion.empresas.form</field>
+      <field name="model">gestion.empresas</field>
+      <field name="arch" type="xml">
+        <form>
+          <group colspan="2" col="2">
+            <field name="imagen" widget="image" style="max-width: 120px; max-height: 120px;"/>
+            <field name="name"/>
+            <field name="sector"/>
+            <field name="fundation"/>
+          </group>
+          <group>
+            <field name="proyectos" widget="one2many"/>
+          </group>
+        </form>
+      </field>
+    </record>
+
+    <!-- VISTA DE PROYECTOS -->
+    <record id="view_project_project_tree_inherit_gestion" model="ir.ui.view">
+      <field name="name">project.project.tree.inherit.gestion</field>
+      <field name="model">project.project</field>
+      <field name="inherit_id" ref="project.view_project"/> 
+      <field name="arch" type="xml">
+        
+        <xpath expr="//field[@name='partner_id']" position="attributes">
+            <attribute name="invisible">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='name']" position="after">
+            <field name="empresa"/>
+        </xpath>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="gestion.proyectos_form">
+        <field name="name">gestion.proyectos.form</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="date_start"/>
+                    <field name="date"/>
+                    <field name="empresa"/>
+                </group>
+                <group>
+                  <field name="tarea_ids" widget="one2many" options="{'no_create': False}"/>
+                </group>
+            </form>
+        </field>
+    </record> 
+
+    <!-- VISTAS DE TAREAS -->
+    <record model="ir.ui.view" id="gestion.tareas_tree">
+      <field name="name">gestion.tareas.tree</field>
+      <field name="model">gestion.tareas</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="fecha_limite"/>
+          <field name="programador_ids"/>
+          <field name="estado_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="gestion.tareas_form">
+      <field name="name">gestion.tareas.form</field>
+      <field name="model">gestion.tareas</field>
+      <field name="arch" type="xml">
+        <form>
+            <group>
+                <field name="name"/>
+                <field name="fecha_limite"/>
+                <field name="programador_ids"/>
+                <field name="estado_id"/>
+            </group>
+            <group>
+                <field name="subtarea_ids" widget="one2many"/>
+            </group>
+        </form>
+      </field>
+    </record>
+
+    <!-- VISTAS DE SUBTAREAS -->
+    <record model="ir.ui.view" id="gestion.subtareas_tree">
+      <field name="name">gestion.subtareas.tree</field>
+      <field name="model">gestion.subtareas</field>
+      <field name="arch" type="xml">
+        <tree>
+            <field name="name"/>
+            <field name="fecha_limite"/>
+            <field name="estado_id"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="gestion.subtareas_form">
+      <field name="name">gestion.subtareas.form</field>
+      <field name="model">gestion.subtareas</field>
+      <field name="arch" type="xml">
+        <form>
+            <group>
+                <field name="name"/>
+                <field name="fecha_limite"/>
+                <field name="estado_id"/>
+            </group>
+        </form>
+      </field>
+    </record>
+
+    <!-- ACCIÓN DE empresaS -->
+    <record model="ir.actions.act_window" id="gestion.empresas_action_window">
+      <field name="name">Empresas</field>
+      <field name="res_model">gestion.empresas</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ACCIÓN DE PROYECTOS -->
+    <record model="ir.actions.act_window" id="gestion.proyectos_action_window">
+      <field name="name">Proyectos</field>
+      <field name="res_model">project.project</field>
+      <field name="view_mode">tree,form,kanban</field>
+    </record>
+
+    <!-- ACCIÓN DE TAREAS -->
+    <record model="ir.actions.act_window" id="gestion.tareas_action_window">
+      <field name="name">Tareas</field>
+      <field name="res_model">gestion.tareas</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ACCIÓN DE SUBTAREAS -->
+    <record model="ir.actions.act_window" id="gestion.subtareas_action_window">
+      <field name="name">Subtareas</field>
+      <field name="res_model">gestion.subtareas</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENÚ PRINCIPAL APLICACIÓN PROYECTOS -->
+    <menuitem name="Gestión de Proyectos" id="gestion.menu_root"/>
+
+    <!-- SUBMENÚ PROYECTOS -->
+    <menuitem name="Gestión de Proyectos" id="gestion.proyectos_menu" 
+              parent="gestion.menu_root"/>
+
+    <!-- OPCIONES DEL MENÚ PROYECTOS -->
+    <menuitem name="Empresas Contratadoras" id="gestion.proyectos_menu_empresas" 
+              parent="gestion.proyectos_menu" action="gestion.empresas_action_window"/>
+    <menuitem name="Proyectos" id="gestion.gestion_menu_proyectos" 
+              parent="gestion.proyectos_menu" action="gestion.proyectos_action_window"/>
+    <menuitem name="Tareas" id="gestion.proyectos_menu_tareas" 
+              parent="gestion.proyectos_menu" action="gestion.tareas_action_window"/>
+    <menuitem name="Subtareas" id="gestion.proyectos_menu_subtareas" 
+              parent="gestion.proyectos_menu" action="gestion.subtareas_action_window"/>
+
+  </data>
+</odoo>

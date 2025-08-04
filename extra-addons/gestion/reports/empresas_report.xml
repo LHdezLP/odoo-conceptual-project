@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.actions.report" id="gestion_empresas_report">
+        <field name="name">Informe de Empresas</field>
+        <field name="model">gestion.empresas</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gestion.empresas_report_template</field>
+        <field name="print_report_name">'Informe de Empresas - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_gestion_empresas"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

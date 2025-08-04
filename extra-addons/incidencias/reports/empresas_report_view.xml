@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="empresas_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <style>
+                        /* Estilos generales */
+                        .page {
+                            font-family: Arial, sans-serif;
+                            margin: 20px;
+                        }
+                        h1, h2, h3, h4, h5 {
+                            margin: 10px 0;
+                        }
+                        h1 {
+                            text-align: center;
+                            font-size: 24px;
+                            font-weight: bold;
+                            color: #2E86C1;
+                        }
+                        h2 {
+                            font-size: 20px;
+                            color: #2E86C1;
+                        }
+                        h3 {
+                            font-size: 18px;
+                            color: #2E86C1;
+                        }
+                        h4 {
+                            font-size: 16px;
+                            color: #2E86C1;
+                        }
+                        h5 {
+                            font-size: 14px;
+                            color: #2E86C1;
+                        }
+                        .separator {
+                            border-top: 2px solid #2E86C1;
+                            margin: 20px 0;
+                        }
+                        .table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 20px;
+                        }
+                        .table th, .table td {
+                            border: 1px solid #ddd;
+                            padding: 8px;
+                            text-align: left;
+                        }
+                        .table th {
+                            background-color: #2E86C1;
+                            color: white;
+                        }
+                        .table tr:nth-child(even) {
+                            background-color: #f2f2f2;
+                        }
+                        .table tr:hover {
+                            background-color: #ddd;
+                        }
+                    </style>
+
+                    <h1>Informe Empresarial</h1>
+
+                    <t t-foreach="docs" t-as="o">
+                        <h2><span t-field="o.name"/></h2>
+                        <p><strong>Sector:</strong> <span t-field="o.sector"/></p>
+                        <p><strong>Año de Fundación:</strong> <span t-field="o.fundation"/></p>
+
+                        <div class="separator"></div>
+
+                        <h3 style="text-align: center;">Proyectos Asociados</h3>
+                        <t t-foreach="o.proyectos" t-as="proyecto">
+                            <h4><span t-field="proyecto.display_name"/></h4>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha de Inicio</th>
+                                        <th>Fecha de Finalización</th>
+                                        <th>Responsable</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span t-field="proyecto.date_start"/></td>
+                                        <td><span t-field="proyecto.date"/></td>
+                                        <td><span t-field="proyecto.user_id.name"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h5>Tareas del Proyecto</h5>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre de la Tarea</th>
+                                        <th>Fecha Límite</th>
+                                        <th>Programador</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="proyecto.tarea_ids" t-as="tarea">
+                                        <td><span t-field="tarea.name"/></td>
+                                        <td><span t-field="tarea.fecha_limite"/></td>
+                                        <td><span t-field="tarea.programador_ids.name"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="separator"></div>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+  <data>
+
+    <record model="ir.rule" id="tareas_por_programador">
+      <field name="name">Programador solo accede a sus tareas</field>
+      <field name="model_id" ref="model_gestion_tareas"/>
+      <field name="domain_force">[('programador_ids', '=', user.id)]</field>
+      <field name="groups" eval="[(4, ref('grupo_programador'))]"/>
+    </record>
+
+  </data>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+  <data>
+
+    <!-- GRUPO ADMINISTRADOR -->
+    <record id="grupo_administrador" model="res.groups">
+      <field name="name">Gestion.Administrador</field>
+      <field name="comment">Perfil administrador con acceso total</field>
+    </record>
+
+    <!-- GRUPO JEFE DE PROYECTOS -->
+    <record id="grupo_jefe_proyectos" model="res.groups">
+      <field name="name">Gestion.Jefe de proyectos</field>
+      <field name="comment">Perfil jefe de proyectos con acceso a la gestión de empresas, proyectos y tareas</field>
+    </record>
+
+    <!-- GRUPO ANALISTA -->
+    <record id="grupo_analista" model="res.groups">
+      <field name="name">Gestion.Analista</field>
+      <field name="comment">Perfil analista con acceso solo a consulta de empresas y proyectos, creación de tareas</field>
+    </record>
+
+    <!-- GRUPO PROGRAMADOR -->
+    <record id="grupo_programador" model="res.groups">
+      <field name="name">Gestion.Programador</field>
+      <field name="comment">Perfil programador con acceso solo para modificar tareas</field>
+    </record>
+
+  </data>
+</odoo>
